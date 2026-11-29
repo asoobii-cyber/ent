@@ -49,7 +49,7 @@ export function PageHero({
             </ol>
           </nav>
           <h1 className="phero-title">{title}</h1>
-          {lead && <p className="phero-lead">{lead}</p>}
+          {lead && <p className="phero-lead"><Lines text={lead} /></p>}
           {children}
         </div>
         {image && (
@@ -70,7 +70,7 @@ export function FaqList({ faqs, headingId = 'faq' }: { faqs: Faq[]; headingId?: 
           <summary>
             <span className="faq-q">{f.q}</span>
           </summary>
-          <p className="faq-a">{f.a}</p>
+          <p className="faq-a"><Lines text={f.a} /></p>
         </details>
       ))}
     </div>
@@ -84,7 +84,7 @@ export function BookingBox({ center }: { center: Center }) {
       <p className="book-title">
         {mode === 'naver' ? '초진은 네이버예약으로 받습니다' : mode === 'phone' ? '증상에 따라 바로 오시거나 전화로 예약하세요' : '예약 없이 오시면 됩니다'}
       </p>
-      <p className="book-text">{text}</p>
+      <p className="book-text"><Lines text={text} /></p>
       <div className="book-actions">
         {mode === 'naver' && site.naverBooking && (
           <a className="btn btn-solid" href={site.naverBooking} target="_blank" rel="noopener noreferrer">
@@ -228,11 +228,26 @@ export function CertCallout({ items }: { items: Cert[] }) {
               {c.issuer} · {c.year}
             </p>
             <p className="certcall-title">{c.title}</p>
-            <p className="certcall-text">{c.blurb}</p>
+            <p className="certcall-text"><Lines text={c.blurb} /></p>
           </div>
         </div>
       ))}
     </aside>
+  )
+}
+
+// 문장마다 줄을 내려 읽기 쉽게 (텍스트는 그대로)
+export function Lines({ text }: { text: string }) {
+  const parts = text.split(/(?<=[.?!])\s+/).filter(Boolean)
+  if (parts.length < 2) return <>{text}</>
+  return (
+    <>
+      {parts.map((t, i) => (
+        <span key={i} className="ln">
+          {t}
+        </span>
+      ))}
+    </>
   )
 }
 

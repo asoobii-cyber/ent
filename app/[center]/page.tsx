@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { BookingBox, CertCallout, FaqList, JsonLd, PageHero } from '@/components/ui'
+import { BookingBox, CertCallout, FaqList, JsonLd, Lines, PageHero } from '@/components/ui'
 import { certsFor } from '@/lib/site'
 import { centerImage, centers, conditionsOf, getCenter } from '@/lib/content'
 import { breadcrumbSchema, faqSchema } from '@/lib/schema'
@@ -87,7 +87,7 @@ export default async function CenterPage({ params }: Props) {
               {c.tools.map((t) => (
                 <li key={t.name}>
                   <h3 className="h3">{t.name}</h3>
-                  <p>{t.body}</p>
+                  <p><Lines text={t.body} /></p>
                 </li>
               ))}
             </ul>

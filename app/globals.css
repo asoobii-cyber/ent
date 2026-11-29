@@ -356,8 +356,11 @@ ul, ol { padding: 0; list-style: none; }
 .pop-title { margin-top: 6px; font-family: var(--serif); font-size: 25px; line-height: 1.45; font-weight: 600; letter-spacing: -0.03em; }
 .pop-text { margin-top: 14px; font-size: 16.5px; line-height: 1.8; color: var(--text); }
 .pop-text strong { font-weight: 700; }
-.pop-sleep { display: block; margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: #f7f1f2; text-align: left; font-size: 15px; line-height: 1.6; color: var(--text); text-decoration: none; }
-.pop-sleep strong { display: block; color: var(--crimson); font-size: 15px; }
+.pop-new { margin-top: 18px; padding: 6px 16px; border-radius: 16px; background: #f7f1f2; text-align: left; }
+.pop-new-h { padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--text-mute); }
+.pop-new a { display: block; padding: 10px 0; font-size: 14.5px; line-height: 1.55; color: var(--text); text-decoration: none; }
+.pop-new a + a { border-top: 1px solid rgba(128, 20, 40, .12); }
+.pop-new strong { display: block; color: var(--crimson); font-size: 15.5px; }
 .pop-actions { display: flex; gap: 8px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
 .pop-hide { margin-top: 16px; background: none; border: 0; font: inherit; font-size: 14px; color: var(--text-mute); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
@@ -550,3 +553,14 @@ ul, ol { padding: 0; list-style: none; }
 .answer-hours { justify-self: start; font-size: 16px; font-weight: 600; color: var(--crimson); background: #fff; border: 1px solid rgba(124,10,27,.18); padding: 6px 14px; border-radius: 999px; line-height: 1.5; }
 @media (max-width: 600px) { .answer { font-size: 17.5px; padding: 20px 20px; } }
 .body p { max-width: 40em; }
+.ln { display: block; }
+.ln + .ln { margin-top: .35em; }
+@media (max-width: 480px) {
+  .pop { padding: 26px 22px 18px; }
+  .pop-logo { height: 36px; }
+  .pop-eyebrow { margin-top: 14px; }
+  .pop-title { font-size: 22px; }
+  .pop-text { font-size: 15.5px; line-height: 1.7; margin-top: 10px; }
+  .pop-actions { margin-top: 18px; }
+  .pop-hide { margin-top: 12px; }
+}

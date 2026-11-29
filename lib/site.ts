@@ -77,7 +77,7 @@ export const hours: HoursRow[] = [
     dayCodes: ['Monday', 'Wednesday', 'Friday'],
     open: '08:30',
     close: '21:00',
-    breaks: ['점심 12:30–14:00', '저녁 18:00–19:00'],
+    breaks: ['점심시간 12:30–14:00', '저녁 브레이크타임 18:00–19:00'],
     note: '19시 이후 야간진료',
   },
   {
@@ -85,7 +85,7 @@ export const hours: HoursRow[] = [
     dayCodes: ['Tuesday', 'Thursday'],
     open: '08:30',
     close: '19:00',
-    breaks: ['점심 12:30–14:00'],
+    breaks: ['점심시간 12:30–14:00'],
   },
   {
     days: '토요일',

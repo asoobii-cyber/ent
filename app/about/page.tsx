@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { JsonLd, PageHero } from '@/components/ui'
+import { JsonLd, Lines, PageHero } from '@/components/ui'
 import { breadcrumbSchema } from '@/lib/schema'
 import { site } from '@/lib/site'
 
@@ -52,7 +52,7 @@ export default function About() {
               {principles.map((p) => (
                 <li key={p.t}>
                   <h3 className="h3">{p.t}</h3>
-                  <p>{p.b}</p>
+                  <p><Lines text={p.b} /></p>
                 </li>
               ))}
             </ul>

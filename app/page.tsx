@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import NoticePopup from '@/components/NoticePopup'
 import { getHomeVideos } from '@/lib/youtube'
-import { FaqList, HoursTable } from '@/components/ui'
+import { FaqList, HoursTable, Lines } from '@/components/ui'
 import { centers, conditionsOf, generalFaqs } from '@/lib/content'
 import { certs, press, site, sleepCert } from '@/lib/site'
 
@@ -35,8 +35,7 @@ export default async function Home() {
               <b>월 · 수 · 금 밤 9시</b>까지, <b>일요일 · 공휴일</b>에도 진료합니다
             </p>
             <p className="hero-lead">
-              감기, 비염처럼 자주 오는 진료는 예약 없이 오신 순서대로 봅니다. 어지럼증과 수면 상담 초진은 예약으로 검사
-              시간을 따로 비워 둡니다.
+              <Lines text="감기, 비염처럼 자주 오는 진료는 예약 없이 오신 순서대로 봅니다. 어지럼증과 수면 상담 초진은 예약으로 검사 시간을 따로 비워 둡니다." />
             </p>
             <div className="hero-actions">
               {site.naverBooking ? (
@@ -77,10 +76,10 @@ export default async function Home() {
             <ul className="afterwork-facts">
               <li>
                 <b>밤 9시</b>
-                <span>월 · 수 · 금 진료</span>
+                <span>월 · 수 · 금 진료 (18–19시 저녁 브레이크타임)</span>
               </li>
               <li>
-                <b>저녁 7시</b>
+                <b>오후 7시</b>
                 <span>화 · 목 진료</span>
               </li>
               <li>
@@ -109,7 +108,7 @@ export default async function Home() {
               <em>학회 전문 과정을 마친 전문의</em>가 직접 봅니다
             </h2>
             <p className="kos-lead">
-              대한이과학회가 이비인후과 전문의를 대상으로 운영하는 심화 교육 과정입니다. 어지럼, 난청-보청기, 이명 세 과정을 모두 수료했습니다.
+              <Lines text="대한이과학회가 이비인후과 전문의를 대상으로 운영하는 심화 교육 과정입니다. 어지럼, 난청-보청기, 이명 세 과정을 모두 수료했습니다." />
             </p>
             <p className="kos-sleep">
               <img src={sleepCert.image} alt={`${sleepCert.issuer} ${sleepCert.title}증`} loading="lazy" />
@@ -220,7 +219,7 @@ export default async function Home() {
       <section className="sec sec-paper2">
         <div className="wrap">
           <h2 className="sec-h">{care.name}</h2>
-          <p className="sec-lead">{care.lead}</p>
+          <p className="sec-lead"><Lines text={care.lead} /></p>
           <ul className="rows" style={{ marginTop: 36 }}>
             {conditionsOf('care').map((d) => (
               <li key={d.slug}>
