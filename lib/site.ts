@@ -6,8 +6,8 @@ export const site = {
   legalName: '고려이비인후과의원',
   nameEn: 'Korea ENT Clinic',
   url: 'https://www.djkoreaent.co.kr',
-  openDate: '2026-12-28',
-  openDateLabel: '2026년 12월 28일',
+  openDate: '2027-01-04',
+  openDateLabel: '2027년 1월 4일',
 
   phone: '042-721-7599', // 대표 전화 (팩스 042-721-7598)
   naverBooking: '', // 네이버예약 상품 링크 (비어 있으면 예약 버튼 대신 전화 버튼)

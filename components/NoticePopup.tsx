@@ -53,6 +53,10 @@ export default function NoticePopup() {
           관저동 <strong>대전서울아산이비인후과</strong>가 있던 자리에서 고려이비인후과로 새롭게 진료를 시작합니다. 위치는 그대로, 같은
           건물 3층입니다.
         </p>
+        <Link className="pop-sleep" href="/sleep/sleep-apnea/" onClick={() => setOpen(false)}>
+          <strong>코골이·수면무호흡이 있다면</strong>
+          <span>수면다원검사·양압기·체중 관리 약물치료까지 원내에서 상담합니다 →</span>
+        </Link>
         <div className="pop-actions">
           <Link className="btn btn-solid" href="/guide/#location" onClick={() => setOpen(false)}>
             오시는 길 보기

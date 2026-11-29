@@ -43,7 +43,7 @@ export default async function Home() {
                 </a>
               ) : (
                 <span className="btn btn-naver is-soon" aria-disabled="true">
-                  <span className="naver-n" aria-hidden="true">N</span>네이버예약 <small>12월 오픈</small>
+                  <span className="naver-n" aria-hidden="true">N</span>네이버예약 <small>1월 오픈</small>
                 </span>
               )}
               <a className="btn btn-solid" href={`tel:${site.phone}`}>
