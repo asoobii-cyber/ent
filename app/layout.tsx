@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import '@fontsource/noto-serif-kr/600.css'
 import './globals.css'
 import Header from '@/components/Header'
 import { Footer, JsonLd, MobileBar } from '@/components/ui'

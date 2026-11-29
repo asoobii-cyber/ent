@@ -20,6 +20,7 @@ html { color-scheme: only light; }
   --wrap: 1180px;
   --radius-s: 8px;
   --radius-l: 20px;
+  --serif: 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', serif;
   --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --hd-h: 76px;
 }
@@ -125,7 +126,9 @@ ul, ol { padding: 0; list-style: none; }
 .hero-inner { display: grid; gap: 40px; padding-top: 56px; padding-bottom: 48px; align-items: center; }
 @media (min-width: 960px) { .hero-inner { grid-template-columns: 1.1fr .9fr; gap: 64px; padding-top: 72px; } }
 .hero-open { display: inline-block; font-size: 14px; font-weight: 600; color: var(--crimson); background: var(--crimson-tint); border-radius: 999px; padding: 5px 14px; }
-.hero-title { margin-top: 24px; font-size: clamp(34px, 4.8vw, 58px); line-height: 1.28; font-weight: 600; letter-spacing: -0.04em; color: var(--text); }
+.hero-title { margin-top: 24px; font-family: var(--serif); font-size: clamp(32px, 4.4vw, 54px); line-height: 1.32; font-weight: 600; letter-spacing: -0.03em; word-break: keep-all; color: var(--text); }
+.hero-facts { margin-top: 18px; font-size: 17px; color: var(--text); }
+.hero-facts b { color: var(--crimson); font-weight: 700; }
 .hero-title span { display: block; }
 .hero-title span:last-child { color: var(--crimson); }
 .hero-lead { margin-top: 24px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.8; color: var(--text-mute); max-width: 32em; }
@@ -165,7 +168,7 @@ ul, ol { padding: 0; list-style: none; }
 /* ── 섹션 */
 .sec { padding: 88px 0; }
 .sec-paper2 { background: var(--greige); }
-.sec-h { font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.3; }
+.sec-h { font-family: var(--serif); font-size: clamp(27px, 3.4vw, 38px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; }
 .sec-lead { margin-top: 16px; font-size: 18px; line-height: 1.85; color: var(--text); max-width: 40em; }
 .h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.4; }
 
@@ -221,7 +224,7 @@ ul, ol { padding: 0; list-style: none; }
 .crumbs li + li::before { content: '/'; margin-right: 6px; opacity: .5; }
 .crumbs a { text-decoration: none; }
 .crumbs a:hover { color: var(--crimson); }
-.phero-title { margin-top: 26px; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.2; }
+.phero-title { margin-top: 26px; font-family: var(--serif); font-size: clamp(30px, 4.4vw, 50px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
 .phero-lead { margin-top: 16px; font-size: 18px; color: var(--text-mute); max-width: 34em; }
 .phero-alt { margin-top: 12px; font-size: 15px; color: var(--text-mute); }
 .phero-motif { margin-top: 32px; height: 56px; max-width: 420px; }
@@ -350,7 +353,7 @@ ul, ol { padding: 0; list-style: none; }
 .pop { width: 100%; max-width: 420px; max-height: calc(100dvh - 40px); overflow-y: auto; background: #fff; border-radius: 28px; padding: 36px 32px 24px; text-align: center; box-shadow: 0 30px 60px -20px rgba(31, 26, 25, .45); border-top: 6px solid var(--crimson); }
 .pop-logo { height: 44px; width: auto; margin: 0 auto; }
 .pop-eyebrow { margin-top: 22px; font-size: 14px; font-weight: 700; color: var(--crimson); }
-.pop-title { margin-top: 6px; font-size: 25px; line-height: 1.45; font-weight: 700; letter-spacing: -0.03em; }
+.pop-title { margin-top: 6px; font-family: var(--serif); font-size: 25px; line-height: 1.45; font-weight: 600; letter-spacing: -0.03em; }
 .pop-text { margin-top: 14px; font-size: 16.5px; line-height: 1.8; color: var(--text); }
 .pop-text strong { font-weight: 700; }
 .pop-sleep { display: block; margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: #f7f1f2; text-align: left; font-size: 15px; line-height: 1.6; color: var(--text); text-decoration: none; }
@@ -495,7 +498,7 @@ ul, ol { padding: 0; list-style: none; }
 .kos-inner { display: grid; gap: 36px; padding-top: 64px; padding-bottom: 64px; align-items: center; }
 @media (min-width: 960px) { .kos-inner { grid-template-columns: 1fr 1.25fr; gap: 56px; } }
 .kos-kicker { font-size: 15px; font-weight: 700; color: var(--crimson); letter-spacing: -0.01em; }
-.kos-title { margin-top: 10px; font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.35; word-break: keep-all; }
+.kos-title { margin-top: 10px; font-family: var(--serif); font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.35; word-break: keep-all; }
 .kos-title em { font-style: normal; color: var(--crimson); }
 .kos-lead { margin: 14px 0 22px; color: var(--text-mute); word-break: keep-all; }
 .kos-plaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; }

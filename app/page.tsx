@@ -7,17 +7,16 @@ import { centers, conditionsOf, generalFaqs } from '@/lib/content'
 import { certs, press, site, sleepCert } from '@/lib/site'
 
 const principles = [
-  { t: '원인을 나눠서 봅니다', b: '같은 어지럼, 같은 기침이라도 원인이 다르면 치료가 다릅니다. 필요한 검사만 골라 원인을 좁힙니다.' },
-  { t: '검사 결과를 숫자로 보여드립니다', b: '청력, 어지럼, 수면, 이명 상태를 검사와 설문 점수로 기록해 치료 전후를 함께 비교합니다.' },
+  { t: '원인을 검사로 나누고, 결과는 숫자로', b: '같은 어지럼, 같은 기침이라도 원인이 다르면 치료가 다릅니다. 필요한 검사만 골라 원인을 좁히고, 청력과 수면, 이명 상태는 검사 수치와 설문 점수로 남겨 치료 전후를 비교합니다.' },
   { t: '청력검사와 보청기는 청각사가', b: '청각사 2명이 청력검사와 보청기 상담·피팅·사후관리를 맡고, 검사 결과는 진료한 전문의가 함께 확인합니다.' },
-  { t: '오래 관리해야 하는 진료는 끝까지', b: '보청기 사후관리, 양압기 적응, 3년 면역치료처럼 시간이 걸리는 치료는 일정을 정해 다시 확인합니다.' },
+  { t: '오래 걸리는 치료는 날짜를 정해 다시 봅니다', b: '보청기는 맞춘 뒤 조정 일정을, 양압기는 첫 달 사용 기록을, 3년 면역치료는 3개월마다 경과를 확인합니다.' },
 ]
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default async function Home() {
   const yt = await getHomeVideos()
-  // 제목 순서(잘 들리고 → 어지럽지 않고 → 잠을 잘 자기)와 맞춤
+  // 특화센터 카드 순서
   const special = ['hearing', 'dizziness', 'sleep'].map((slug) => centers.find((c) => c.slug === slug)!)
   const care = centers.find((c) => c.slug === 'care')!
   return (
@@ -28,13 +27,16 @@ export default async function Home() {
           <div className="hero-text">
             <p className="hero-open">{site.openDateLabel} 대전 서구 관저동 개원</p>
             <h1 className="hero-title">
-              <span>잘 들리고,</span>
-              <span>어지럽지 않고,</span>
-              <span>잠을 잘 자기 위하여</span>
+              <span>귀, 코, 목부터</span>
+              <span>어지럼과 수면, 난청까지</span>
+              <span>전문의가 검사로 봅니다</span>
             </h1>
+            <p className="hero-facts">
+              <b>월 · 수 · 금 밤 9시</b>까지, <b>일요일 · 공휴일</b>에도 진료합니다
+            </p>
             <p className="hero-lead">
-              {site.name}은 귀·코·목 진료와 함께 어지럼증, 수면, 이명·난청을 검사로 확인하고 끝까지 관리합니다.
-              어지럼증과 수면 상담 초진은 예약으로 검사 시간을 따로 비워 두고 진료합니다.
+              감기, 비염처럼 자주 오는 진료는 예약 없이 오신 순서대로 봅니다. 어지럼증과 수면 상담 초진은 예약으로 검사
+              시간을 따로 비워 둡니다.
             </p>
             <div className="hero-actions">
               {site.naverBooking ? (
