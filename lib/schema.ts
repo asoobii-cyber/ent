@@ -63,13 +63,34 @@ export function doctorSchema() {
         ...(c.issuer && { recognizedBy: { '@type': 'MedicalOrganization', name: c.issuer } }),
       })),
     ],
-    subjectOf: press.map((p) => ({
-      '@type': p.type === 'video' ? 'VideoObject' : 'NewsArticle',
-      name: p.title,
-      url: p.url,
-      publisher: { '@type': 'Organization', name: p.outlet },
-    })),
+    subjectOf: press.map(pressSchema).filter(Boolean),
     url: abs('/about/doctor/'),
+  }
+}
+
+// 유튜브 주소에서 영상 ID 꺼내기 (watch?v=, youtu.be/, shorts/, embed/)
+function youtubeId(url: string) {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)
+  return m?.[1]
+}
+
+// 언론 보도 한 건 → 기사(NewsArticle) 또는 영상(VideoObject).
+// 구글은 VideoObject에 name·thumbnailUrl·uploadDate가 없으면 오류로 보므로,
+// 필수값을 채울 수 없는 영상은 VideoObject로 내보내지 않습니다.
+function pressSchema(p: (typeof press)[number]) {
+  const publisher = { '@type': 'Organization', name: p.outlet }
+  if (p.type !== 'video') return { '@type': 'NewsArticle', headline: p.title, name: p.title, url: p.url, publisher }
+  const id = youtubeId(p.url)
+  if (!id || !p.uploadDate) return null
+  return {
+    '@type': 'VideoObject',
+    name: p.title,
+    description: p.description || p.title,
+    thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    uploadDate: p.uploadDate,
+    embedUrl: `https://www.youtube.com/embed/${id}`,
+    url: p.url,
+    publisher,
   }
 }
 
