@@ -130,7 +130,17 @@ export const videos = [
 
 // 언론 보도·자문 기사. 새 기사가 나오면 맨 위에 한 줄 추가하세요. (type: 'article' 기사 / 'video' 방송·영상 출연)
 // 비어 있으면 홈의 '언론 보도' 칸은 자동으로 숨겨집니다.
-export type Press = { title: string; outlet: string; date: string; url: string; type: 'article' | 'video' }
+// 영상(type: 'video')은 구글 동영상 검색용으로 uploadDate(유튜브 게시일)와 description(한두 문장 소개)을 꼭 넣어 주세요.
+// 썸네일·재생 주소는 유튜브 주소에서 자동으로 만듭니다.
+export type Press = {
+  title: string
+  outlet: string
+  date: string
+  url: string
+  type: 'article' | 'video'
+  uploadDate?: string
+  description?: string
+}
 export const press: Press[] = [
   {
     title: '“3일 안에 병원 가야 합니다”… 돌발성 난청 골든타임과 스테로이드·고압산소 치료법',
@@ -152,6 +162,8 @@ export const press: Press[] = [
     date: '2026',
     url: 'https://www.youtube.com/watch?v=ky_IFGjxx4o',
     type: 'video',
+    uploadDate: '2026-10-11T02:15:01-07:00',
+    description: '코골이가 없어도 생길 수 있는 수면무호흡증의 증상과 합병증, 술이 숨길을 좁히는 이유, 수면다원검사와 양압기 치료를 이비인후과 박성빈 원장이 설명합니다.',
   },
   {
     title: '빙글빙글 어지럼증 원인 이석증, 집에서 혼자 치료하면 위험한 이유',
@@ -159,6 +171,8 @@ export const press: Press[] = [
     date: '2026',
     url: 'https://www.youtube.com/watch?v=JoKzZ1YkWQQ',
     type: 'video',
+    uploadDate: '2026-10-05T02:15:17-07:00',
+    description: '빙글빙글 도는 어지럼증의 대표 원인인 이석증의 원인과 재발 요인, 안진검사와 이석치환술, 집에서 혼자 치료하면 위험한 이유를 이비인후과 박성빈 원장이 설명합니다.',
   },
 ]
 
