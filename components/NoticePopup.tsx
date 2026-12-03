@@ -50,9 +50,9 @@ export default function NoticePopup() {
           고려이비인후과가 문을 엽니다
         </h2>
         <p className="pop-text">
-          관저동 <strong>대전서울아산이비인후과</strong> 자리,
+          관저동 <strong>서울아산이비인후과</strong>가 있던 자리
           <br />
-          같은 건물 3층에서 새롭게 진료를 시작합니다.
+          (밀리온Ⅱ 3층)에서 새롭게 진료를 시작합니다.
         </p>
         <div className="pop-new">
           <p className="pop-new-h">새로 시작하는 진료</p>
@@ -61,8 +61,8 @@ export default function NoticePopup() {
             <span>돌발성 난청 치료와 병행 →</span>
           </Link>
           <Link href="/sleep/sleep-apnea/" onClick={() => setOpen(false)}>
-            <strong>수면무호흡 체중 관리 약물치료</strong>
-            <span>수면다원검사, 양압기와 함께 →</span>
+            <strong>비만 동반 수면무호흡 체중감량 약물치료</strong>
+            <span>수면다원검사로 진단 후 양압기와 함께 →</span>
           </Link>
         </div>
         <div className="pop-actions">
