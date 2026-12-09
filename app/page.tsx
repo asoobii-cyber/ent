@@ -296,6 +296,9 @@ export default async function Home() {
               {site.naverMap && (
 <a className="btn btn-ghost" href={site.naverMap} target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
 )}
+              {site.googleMap && (
+<a className="btn btn-ghost" href={site.googleMap} target="_blank" rel="noopener noreferrer">구글 지도에서 보기</a>
+)}
             </div>
           </div>
         </div>

@@ -36,7 +36,8 @@ export function clinicSchema() {
     medicalSpecialty: 'https://schema.org/Otolaryngologic',
     availableService: centers.map((c) => ({ '@type': 'MedicalTherapy', name: c.name, url: abs(`/${c.slug}/`) })),
     employee: { '@id': doctorId },
-    sameAs: [site.blog, site.youtube, site.naverPlace].filter(Boolean),
+    ...((site.googleMap || site.naverMap) && { hasMap: site.googleMap || site.naverMap }),
+    sameAs: [site.blog, site.youtube, site.naverPlace, site.googleMap].filter(Boolean),
   }
 }
 

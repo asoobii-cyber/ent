@@ -13,6 +13,7 @@ export const site = {
   naverBooking: '', // 네이버예약 상품 링크 (비어 있으면 예약 버튼 대신 전화 버튼)
   kakao: '', // 카카오톡 채널 링크
   naverMap: '', // 네이버 지도 장소 링크
+  googleMap: 'https://maps.google.com/?cid=9841337648221310743', // 구글 지도 장소 링크 (2026-12-09 등록)
   blog: 'https://blog.naver.com/entwarriors',
   youtube: 'https://www.youtube.com/@%EA%B3%A0%EB%A0%A4%EC%9D%B4%EB%B9%84%EC%9D%B8%ED%9B%84%EA%B3%BC%EC%9D%98%EC%9B%90',
   naverPlace: '', // 네이버 플레이스 링크
@@ -24,7 +25,7 @@ export const site = {
     locality: '대전광역시 서구',
     region: '대전광역시',
     postalCode: '', // 우편번호
-    geo: null as { lat: number; lng: number } | null, // 좌표 확정 시 { lat: , lng: }
+    geo: { lat: 36.29686, lng: 127.33848 } as { lat: number; lng: number } | null, // 구글 지도 등록 위치(플러스코드 8Q8978WQ+P9X)
   },
   parking: '', // 예: '건물 주차장 2시간 무료'
   transit: '', // 예: '관저동 ○○ 정류장 하차 후 도보 3분'
