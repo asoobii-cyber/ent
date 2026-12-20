@@ -564,3 +564,11 @@ ul, ol { padding: 0; list-style: none; }
   .pop-actions { margin-top: 18px; }
   .pop-hide { margin-top: 12px; }
 }
+
+.sub-h { margin-top: 32px; }
+.ins-box { background: #f7f1f2; border-radius: 20px; padding: 28px 28px 22px; }
+.ins-box h2 { margin-top: 0; }
+.ins-note { font-size: 14px; color: var(--text-mute); margin-top: 12px; }
+@media (max-width: 640px) { .ins-box { padding: 22px 18px 16px; } }
+.risk-grid, #night .tools { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.risk-grid li, #night .tools li { padding: 20px; }
