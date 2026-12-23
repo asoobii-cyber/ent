@@ -27,7 +27,7 @@ export const site = {
     postalCode: '', // 우편번호
     geo: { lat: 36.29686, lng: 127.33848 } as { lat: number; lng: number } | null, // 구글 지도 등록 위치(플러스코드 8Q8978WQ+P9X)
   },
-  parking: '', // 예: '건물 주차장 2시간 무료'
+  parking: '건물 지하주차장 2시간 이용 가능',
   transit: '', // 예: '관저동 ○○ 정류장 하차 후 도보 3분'
 
   doctor: {
